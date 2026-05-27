@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uzoh Tochukwu | Portfolio</title>
+    <style>
+        /* --- BRAND DESIGN SYSTEM --- */
+        :root {
+            --bg-beige: #f5f2eb;        /* Soft slide background */
+            --brand-blue: #2c39a7;      /* Vibrant signature blue */
+            --brand-dark: #191f5c;      /* Deep navy for text readability */
+            --text-muted: #5e6485;
+            --white: #ffffff;
+            --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            --transition: all 0.3s ease-in-out;
+        }
+
+        /* --- GLOBAL RESET --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-beige);
+            color: var(--brand-dark);
+            font-family: var(--font-main);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            font-size: 2.2rem;
+            font-weight: 400;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: ' •••';
+            color: var(--brand-blue);
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            display: inline-block;
+            margin-left: 10px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(245, 242, 235, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(44, 57, 167, 0.1);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 75px;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.25rem;
+            color: var(--brand-blue);
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--brand-dark);
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--brand-blue);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            background-color: var(--brand-blue);
+            color: var(--white);
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            padding-top: 75px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: 4rem;
+            font-weight: 400;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+        }
+
+        .hero-text p {
+            font-size: 1.5rem;
+            opacity: 0.8;
+            margin-bottom: 2rem;
+        }
+
+        .hero-img-wrap {
+            display: flex;
+            justify-content: center;
+        }
+
+        .hero-avatar {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            border: 6px solid var(--white);
+            object-fit: cover;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+        }
+
+        /* --- INTRODUCTION SECTION --- */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .intro-img {
+            width: 100%;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .intro-text p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- TIMELINE SECTION --- */
+        .timeline-bg {
+            background-color: var(--brand-blue);
+            color: var(--white);
+        }
+
+        .timeline-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .timeline-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem 1.5rem;
+            border-top: 3px solid var(--bg-beige);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .timeline-year {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--bg-beige);
+        }
+
+        /* --- PORTFOLIO DYNAMIC FILTER --- */
+        .filter-menu {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 1px solid rgba(44, 57, 167, 0.2);
+            color: var(--brand-blue);
+            padding: 0.6rem 1.5rem;
+            font-family: inherit;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--brand-blue);
+            color: var(--white);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--white);
+            border: 1px solid rgba(0,0,0,0.05);
+            border-radius: 6px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(44, 57, 167, 0.1);
+        }
+
+        .project-img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .project-body {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            color: var(--brand-blue);
+            font-weight: 700;
+            letter-spacing: 0.05em;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            margin: 0.5rem 0;
+        }
+
+        /* --- SKILLS SECTION --- */
+        .skills-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 3rem;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        .skill-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .skill-ring svg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            transform: rotate(-90deg);
+        }
+
+        .skill-ring circle {
+            width: 100%;
+            height: 100%;
+            fill: none;
+            stroke-width: 10;
+            stroke-linecap: round;
+        }
+
+        .circle-bg {
+            stroke: rgba(44, 57, 167, 0.1);
+        }
+
+        .circle-progress {
+            stroke: var(--brand-blue);
+            transition: stroke-dashoffset 1s ease-out;
+        }
+
+        .skill-value {
+            font-size: 1.8rem;
+            font-weight: 400;
+        }
+
+        .skill-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* --- TESTIMONIALS --- */
+        .testimonials-bg {
+            background-color: var(--brand-blue);
+            color: var(--white);
+        }
+
+        .testimonial-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2.5rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .testi-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--bg-beige);
+        }
+
+        .stars {
+            color: #ffcc00;
+            margin-bottom: 0.5rem;
+        }
+
+        /* --- CONTACT CARD --- */
+        .contact-box {
+            background: var(--white);
+            border-radius: 8px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.05);
+            padding: 3.5rem;
+            max-width: 750px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .contact-box h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2.5rem;
+            text-align: left;
+            margin-top: 2rem;
+        }
+
+        .info-item h4 {
+            color: var(--brand-blue);
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.05em;
+            margin-bottom: 0.25rem;
+        }
+
+        .info-item p {
+            font-size: 1.05rem;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background: var(--brand-dark);
+            color: var(--white);
+            padding: 2rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        /* --- RESPONSIVE LAYOUT --- */
+        @media (max-width: 768px) {
+            .hero-grid, .intro-grid, .timeline-grid, .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero-text h1 { font-size: 2.8rem; }
+            .nav-links { display: none; }
+            .testimonial-item { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- STICKY NAVIGATION -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo">UZOH TOCHUKWU</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#timeline">Experience</a></li>
+                <li><a href="#portfolio">Projects</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#testimonials">Testimonials</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Slide 1) -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-text">
+                    <h1>Uzoh Tochukwu</h1>
+                    <p>Portfolio</p>
+                </div>
+                <div class="hero-img-wrap">
+                    <!-- Maps directly to your profile image on slide 1 -->
+                    <img src="1.jpg" alt="Uzoh Tochukwu" class="hero-avatar">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION SECTION (Slide 2) -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title">Introduction</h2>
+            <div class="intro-grid">
+                <img src="2.jpg" alt="Introduction Photo" class="intro-img">
+                <div class="intro-text">
+                    <p>I'm a multifaceted creative professional with a passion for visual storytelling.</p>
+                    <p>With a background in graphic design, photography, and video editing, I thrive on bringing ideas to life through compelling visuals. Whether I'm crafting a brand identity, capturing a moment through my lens, or editing footage to create engaging narratives, I am dedicated to delivering high-quality and impactful work.</p>
+                    <p>Let's collaborate and create something extraordinary together.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TIMELINE/JOURNEY SECTION (Slide 3) -->
+    <section id="timeline" class="timeline-bg">
+        <div class="container">
+            <h2 class="section-title" style="color:var(--white);">Professional Projects</h2>
+            <div class="timeline-grid">
+                <div class="timeline-card">
+                    <div class="timeline-year">2019</div>
+                    <p>Started my journey in video editing. Now I've completed over 15 projects.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-year">2021</div>
+                    <p>Designed over 30 book covers for Alison High School.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-year">2023</div>
+                    <p>Indulged fully into digital and professional printing of all kinds.</p>
+                </div>
+                <div class="timeline-card">
+                    <div class="timeline-year">2025</div>
+                    <p>Mastered advanced design softwares. Indulged in Brand Design.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PORTFOLIO GRID SECTION (Slides 4, 5, 6, 7) -->
+    <section id="portfolio">
+        <div class="container">
+            <h2 class="section-title">Selected Works</h2>
+            
+            <div class="filter-menu">
+                <button class="filter-btn active" onclick="filterCategory('all')">All Work</button>
+                <button class="filter-btn" onclick="filterCategory('video')">Video Production</button>
+                <button class="filter-btn" onclick="filterCategory('publishing')">Books & Print</button>
+                <button class="filter-btn" onclick="filterCategory('brand')">Branding</button>
+            </div>
+
+            <div class="portfolio-grid">
+                <!-- Video Editing Card (Slide 4) -->
+                <div class="project-card video">
+                    <img src="4.jpg" alt="Video Editing Project Showcase" class="project-img">
+                    <div class="project-body">
+                        <div>
+                            <span class="project-tag">Video Editing</span>
+                            <h3 class="project-title">Dynamic Content Creation</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Professional videos for brand, dance, singing, and rap content focusing on creative choreography, emotive storytelling, and precise editing techniques.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Books Design Card (Slide 5) -->
+                <div class="project-card publishing">
+                    <img src="5.jpg" alt="Book Cover Design Layouts" class="project-img">
+                    <div class="project-body">
+                        <div>
+                            <span class="project-tag">Books Design</span>
+                            <h3 class="project-title">Academic Book Cover Systems</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Professional school textbook covers designed to capture subject matter essence while maintaining a visually cohesive corporate look.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Professional Printing Card (Slide 6) -->
+                <div class="project-card publishing">
+                    <img src="6.jpg" alt="Professional Printing Processing" class="project-img">
+                    <div class="project-body">
+                        <div>
+                            <span class="project-tag">Professional Printing</span>
+                            <h3 class="project-title">High-Quality Press Output</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Extensive print processing expertise encompassing wide-ranging press techniques to guarantee color-accurate results.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project Portfolio Overview Links (Slide 7) -->
+                <div class="project-card brand">
+                    <img src="7.png" alt="Core Projects Summary" class="project-img">
+                    <div class="project-body">
+                        <div>
+                            <span class="project-tag">Brand Design Portfolio</span>
+                            <h3 class="project-title">Alison High, phoTOJAphy, Emass</h3>
+                            <p style="color: var(--text-muted); font-size: 0.9rem;">Comprehensive asset development pipelines including prospectus layout, branding flyers, and video suites.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERSONAL SKILLS SECTION (Slide 8) -->
+    <section id="skills">
+        <div class="container">
+            <h2 class="section-title">Personal Skills</h2>
+            <p style="text-align: center; color: var(--text-muted); margin-bottom: 2rem;">My skill set metrics</p>
+            
+            <div class="skills-container">
+                <!-- Skill 1: Graphic Design (73%) -->
+                <div>
+                    <div class="skill-ring">
+                        <svg>
+                            <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="circle-progress" cx="80" cy="80" r="70" style="stroke-dasharray: 440; stroke-dashoffset: 118.8;"></circle>
+                        </svg>
+                        <div class="skill-value">73%</div>
+                    </div>
+                    <div class="skill-label">Graphic Design</div>
+                </div>
+
+                <!-- Skill 2: Photography (87%) -->
+                <div>
+                    <div class="skill-ring">
+                        <svg>
+                            <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="circle-progress" cx="80" cy="80" r="70" style="stroke-dasharray: 440; stroke-dashoffset: 57.2;"></circle>
+                        </svg>
+                        <div class="skill-value">87%</div>
+                    </div>
+                    <div class="skill-label">Photography</div>
+                </div>
+
+                <!-- Skill 3: Video Editing (95%) -->
+                <div>
+                    <div class="skill-ring">
+                        <svg>
+                            <circle class="circle-bg" cx="80" cy="80" r="70"></circle>
+                            <circle class="circle-progress" cx="80" cy="80" r="70" style="stroke-dasharray: 440; stroke-dashoffset: 22;"></circle>
+                        </svg>
+                        <div class="skill-value">95%</div>
+                    </div>
+                    <div class="skill-label">Video Editing</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION (Slide 9) -->
+    <section id="testimonials" class="testimonials-bg">
+        <div class="container">
+            <h2 class="section-title" style="color:var(--white);">Testimonials</h2>
+            
+            <!-- Client 1 -->
+            <div class="testimonial-item">
+                <img src="9.png" alt="Lucky Ugochukwu Profile" class="testi-avatar">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <h3 style="margin-bottom: 0.5rem;">Lucky Ugochukwu</h3>
+                    <p style="font-style: italic; opacity: 0.9;">"Wow, I must commend you on your exceptional work on the design. You've truly captured exactly what I envisioned, and your professionalism throughout the process has been impressive. Thank you so much!"</p>
+                </div>
+            </div>
+
+            <!-- Client 2 -->
+            <div class="testimonial-item">
+                <img src="9.png" alt="Nonso Fidelix Profile" class="testi-avatar">
+                <div>
+                    <div class="stars">★★★★★</div>
+                    <h3 style="margin-bottom: 0.5rem;">Nonso Fidelix</h3>
+                    <p style="font-style: italic; opacity: 0.9;">"I just wanted to let you know that you did an excellent job with the video editing for me. Not only did you deliver exactly what I needed, but you also taught me a lot throughout the process. Your expertise and guidance were greatly appreciated!"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT BLOCK SECTION (Slide 10) -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2>Let's Work Together</h2>
+                <img src="10.png" alt="Contact Card Graphic" style="width: 80px; margin-bottom: 1.5rem; display: none;">
+                
+                <div class="contact-grid">
+                    <div class="info-item">
+                        <h4>Phone</h4>
+                        <p>08154052256<br>08063883420</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Socials</h4>
+                        <p>@tochi_toja</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Email</h4>
+                        <p>tochukwuuzoh@gmail.com</p>
+                    </div>
+                    <div class="info-item">
+                        <h4>Address</h4>
+                        <p>22, Ogunmuyiwa street,<br>Ijesha, Surulere, Lagos.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2026 Uzoh Tochukwu. All Rights Reserved.</p>
+    </footer>
+
+    <!-- INTERACTIVE ENGINE -->
+    <script>
+        function filterCategory(cat) {
+            const items = document.getElementsByClassName('project-card');
+            const btns = document.getElementsByClassName('filter-btn');
+            
+            for (let b of btns) {
+                if(b.getAttribute('onclick').includes(cat)) b.classList.add('active');
+                else b.classList.remove('active');
+            }
+
+            for (let item of items) {
+                if (cat === 'all') {
+                    item.style.display = 'flex';
+                } else {
+                    if (item.classList.contains(cat)) item.style.display = 'flex';
+                    else item.style.display = 'none';
+                }
+            }
+        }
+    </script>
+</body>
+</html>
